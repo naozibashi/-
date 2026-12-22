@@ -11,15 +11,15 @@ const projects = [
 ];
 
 // ③ Next.js 会按这个固定函数名，查看清单里有哪些作品地址。
-// map 逐件处理 projects（全部作品）；project 表示本次正在处理的那一件作品。
-// project.slug 取得当前作品的网址代号。
-// ({ slug: project.slug })标识每次只取出作品的 slug，去掉title和description等信息
+// map 逐件处理 projects（全部作品）；x 表示本次正在处理的那一件作品。
+// x.slug 取得当前作品的网址代号。
+// ({ slug: x.slug })标识每次只取出作品的 slug，去掉title和description等信息
 // ，组成 { slug: 作品代号 }，交给 Next.js。
 // 第一次：{ slug: "art-museum" }
 // 第二次：{ slug: "tree-house" }
 // 所以整行最后得到：[{ slug: "art-museum" },{ slug: "tree-house" }]
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects.map((x) => ({ slug: x.slug }));
 }
 
 // ④ WorkPage 是显示一件作品详情的页面函数，访问作品地址时由 Next.js 调用。
@@ -41,12 +41,12 @@ export default async function WorkPage({
 
   // ⑤ find 逐件查找。主要做两件事：1. 找不到作品时显示 404；2. 找到作品后，把标题和简介显示出来
   // candidate 表示这一次正在检查的候选作品。
-  // 比较作品自己的 slug 和网址请求的代号；相同就把整件作品记为 project1。
-  const project1 = projects.find((candidate) => candidate.slug === requestedSlug);
+  // 比较作品自己的 slug 和网址请求的代号；相同就把整件作品记为 project_x。
+  const project_x = projects.find((candidate) => candidate.slug === requestedSlug);
 
   // 如果没有找到对应作品，就停止显示此页并返回 404。
   // notFound() 是 Next.js 提供的工具，作用是：停止显示当前页面，返回 404 页面。
-  if (!project1) notFound();
+  if (!project_x) notFound();
 
   // ⑥ return 返回浏览器要显示的内容；花括号把找到的作品资料放进页面。
   // <main> 是 HTML 标签，表示页面的主要内容区域。
@@ -57,8 +57,8 @@ export default async function WorkPage({
   // <p> 表示一段普通文字。
   return (
     <main className="p-4">
-      <h1 className="text-2xl font-bold">{project1.title}</h1>
-      <p>{project1.description}</p>
+      <h1 className="text-2xl font-bold">{project_x.title}</h1>
+      <p>{project_x.description}</p>
     </main>
   );
 }

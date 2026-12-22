@@ -8,6 +8,7 @@ export default function Navbar() {
            <ul className="flex space-x-4">
             <li><Link href="/">首页</Link></li>
             <li><Link href="/about">关于我</Link></li>
+            <li><Link href="/works">作品</Link></li>
            </ul>
         </div>
     </nav>
